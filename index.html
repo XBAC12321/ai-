@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人单页作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-ZNBjvlaUFroaZW9EPuZ6u5u5VHs++PUpYmQHEJDBbmHCZ8VYZY+NlAc0pZqCXN7iZo8MM1jZoIs1CNu5EXZ8Jw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary: #5c6ac4;
+            --secondary: #61c6d4;
+            --accent: #f9a826;
+            --text-dark: #1c1d21;
+            --text-light: #ffffff;
+            --card-bg: #ffffff;
+            --background: linear-gradient(135deg, #f2f5ff 0%, #f9fbff 35%, #eef7ff 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #8ab4f8;
+            --secondary: #52d1c5;
+            --accent: #ffa94d;
+            --text-dark: #f1f5ff;
+            --text-light: #111322;
+            --card-bg: #1f2430;
+            --background: linear-gradient(135deg, #121520 0%, #1a1f2b 40%, #111320 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(17, 19, 34, 0.85);
+            border-bottom-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            height: 2px;
+            width: 100%;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            transform: scaleX(1);
+        }
+
+        main {
+            padding-top: 80px;
+        }
+
+        section {
+            padding: 4rem 1.5rem;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: 0 30px 60px rgba(15, 30, 80, 0.08);
+            padding: 2.5rem;
+            border: 1px solid rgba(92, 106, 196, 0.08);
+        }
+
+        [data-theme="dark"] .card {
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            margin-bottom: 1.5rem;
+            color: rgba(28, 29, 33, 0.7);
+        }
+
+        [data-theme="dark"] .hero-text p {
+            color: rgba(241, 245, 255, 0.75);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 0.9rem 1.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 15px 25px rgba(92, 106, 196, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px rgba(92, 106, 196, 0.25);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: 30px 30px 30px 80px;
+            object-fit: cover;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            box-shadow: 0 25px 50px rgba(36, 52, 86, 0.3);
+        }
+
+        .assistant-cta {
+            margin-top: 1rem;
+        }
+
+        .assistant-cta .card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            background: linear-gradient(135deg, rgba(92, 106, 196, 0.12), rgba(97, 198, 212, 0.15));
+        }
+
+        .assistant-cta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(15, 30, 80, 0.15);
+            height: 100%;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+            aspect-ratio: 9 / 16;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: rgba(255, 255, 255, 0.75);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .carousel button.prev {
+            left: 20px;
+        }
+
+        .carousel button.next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .carousel-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+        }
+
+        .carousel-dots span.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .media-duo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .media-card {
+            aspect-ratio: 9 / 16;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        .media-card.carousel-card {
+            padding: 0;
+        }
+
+        .media-card > * {
+            flex: 1;
+        }
+
+        .media-card.about-card {
+            padding: 0;
+        }
+
+        .media-card.about-card .about-wrapper {
+            padding: 2.5rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            background: rgba(92, 106, 196, 0.1);
+            color: var(--primary);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .portfolio-item img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-item span {
+            position: absolute;
+            left: 15px;
+            bottom: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+
+        .blog-grid {
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .blog-card {
+            padding: 1.5rem;
+            border-radius: 18px;
+            background: var(--card-bg);
+            border: 1px solid rgba(92, 106, 196, 0.08);
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-form textarea {
+            grid-column: 1 / -1;
+            min-height: 160px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid rgba(92, 106, 196, 0.2);
+            padding: 0.8rem 1rem;
+            font: inherit;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="dark"] .contact-form input,
+        [data-theme="dark"] .contact-form textarea {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-dark);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem 3rem;
+            color: rgba(28, 29, 33, 0.7);
+        }
+
+        [data-theme="dark"] footer {
+            color: rgba(241, 245, 255, 0.5);
+        }
+
+        .socials {
+            margin-top: 0.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: transform 0.2s ease;
+        }
+
+        .socials a:hover {
+            transform: scale(1.08);
+        }
+
+        .socials .fa-weibo {
+            background: #e6162d;
+        }
+
+        .socials .fa-github {
+            background: #333;
+        }
+
+        .socials .fa-linkedin-in {
+            background: #0a66c2;
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 15px 30px rgba(92, 106, 196, 0.35);
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+        }
+
+        .assistant-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 14, 24, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 2000;
+        }
+
+        .assistant-modal.open {
+            display: flex;
+        }
+
+        .assistant-panel {
+            background: var(--card-bg);
+            width: min(960px, 100%);
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+            height: 90vh;
+            overflow: hidden;
+            border: 1px solid rgba(92, 106, 196, 0.12);
+        }
+
+        .assistant-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(92, 106, 196, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .assistant-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .assistant-header button {
+            border: none;
+            background: transparent;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .assistant-body {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        @media (max-width: 800px) {
+            .assistant-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .assistant-body > * {
+            min-height: 0;
+        }
+
+        .assistant-sidebar {
+            border-right: 1px solid rgba(92, 106, 196, 0.12);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            overflow-y: auto;
+        }
+
+        .assistant-sidebar button {
+            border: 1px solid rgba(92, 106, 196, 0.2);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            background: transparent;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .assistant-sidebar button:hover {
+            background: rgba(92, 106, 196, 0.08);
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            overflow: hidden;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 0;
+        }
+
+        .chat-history::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-history::-webkit-scrollbar-track {
+            background: rgba(92, 106, 196, 0.05);
+            border-radius: 999px;
+        }
+
+        .chat-history::-webkit-scrollbar-thumb {
+            background: rgba(92, 106, 196, 0.4);
+            border-radius: 999px;
+        }
+
+        .chat-history {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(92, 106, 196, 0.4) transparent;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: rgba(92, 106, 196, 0.08);
+            border-bottom-left-radius: 4px;
+        }
+
+        .input-row {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .input-row input {
+            flex: 1;
+            border-radius: 20px;
+            border: 1px solid rgba(92, 106, 196, 0.2);
+            padding: 0.8rem 1.2rem;
+            font: inherit;
+        }
+
+        .input-row button {
+            border: none;
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            background: var(--secondary);
+            color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-row button.send {
+            border-radius: 999px;
+            padding: 0.85rem 1.6rem;
+            width: auto;
+            height: auto;
+            gap: 0.4rem;
+            font-weight: 600;
+        }
+
+        .input-row .mic {
+            background: rgba(92, 106, 196, 0.12);
+            color: var(--primary);
+        }
+
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: blink 0.9s infinite ease-in-out;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes blink {
+            0%, 80%, 100% { opacity: 0.2; transform: translateY(0); }
+            40% { opacity: 1; transform: translateY(-2px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">阿良</div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">首页</a></li>
+                    <li><a href="#about">关于</a></li>
+                    <li><a href="#portfolio">作品集</a></li>
+                    <li><a href="#" id="openAssistant">AI助手</a></li>
+                    <li><a href="#contact">联系</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="section-inner">
+            <div class="card hero reveal">
+                <div class="hero-text">
+                    <p>你好，我是</p>
+                    <h1>阿良 | 数字体验设计师</h1>
+                    <p>专注于打造兼具美感与实用性的交互体验，擅长视觉设计、前端开发及智能交互策略。</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" id="heroAssistantBtn">开始对话</button>
+                        <a href="#portfolio" class="btn btn-outline">查看作品</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=960&q=80" alt="个人照片" />
+                </div>
+            </div>
+
+            <div class="assistant-cta reveal">
+                <div class="card">
+                    <div>
+                        <h3>AI 助手随时响应</h3>
+                        <p>提问、头脑风暴或获取灵感，智能助手可即时给出洞见。</p>
+                    </div>
+                    <button class="btn btn-primary" id="ctaAssistantBtn">开始对话</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-inner reveal media-duo">
+            <div class="media-duo-grid">
+                <div class="card media-card carousel-card">
+                    <div class="carousel">
+                        <div class="carousel-track">
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80" alt="作品一" />
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80" alt="作品二" />
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=80" alt="作品三" />
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="assets/IMG_9237.jpeg" alt="阿良照片" />
+                            </div>
+                        </div>
+                        <button class="prev"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="next"><i class="fa-solid fa-chevron-right"></i></button>
+                        <div class="carousel-dots"></div>
+                    </div>
+                </div>
+                <div class="card media-card about-card">
+                    <div class="about-wrapper">
+                        <div class="about">
+                            <div>
+                                <h2>关于我</h2>
+                                <p>拥有 5 年跨界设计经验，曾服务科技、金融与消费品牌客户。擅于从数据洞察到视觉呈现的整合，一体化落地产品体验。喜欢探索 AI 与创意的交叉点，让设计不断进化。</p>
+                                <p>目前关注智能助手体验、沉浸式可视化和低代码工具，乐于与不同领域合作，创造令人愉悦的产品旅程。</p>
+                            </div>
+                            <div>
+                                <h3>技能 & 兴趣</h3>
+                                <div class="tags">
+                                    <span class="tag"><i class="fa-solid fa-pen-ruler"></i>UI/UX</span>
+                                    <span class="tag"><i class="fa-solid fa-code"></i>前端</span>
+                                    <span class="tag"><i class="fa-solid fa-robot"></i>AI Prototype</span>
+                                    <span class="tag"><i class="fa-solid fa-vr-cardboard"></i>XR 探索</span>
+                                    <span class="tag"><i class="fa-solid fa-leaf"></i>慢生活</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section-inner reveal">
+            <div class="card">
+                <h2>作品集</h2>
+                <p>选取具有代表性的跨界项目，点击可了解更多细节。</p>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-title="智慧客服系统">
+                        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80" alt="作品缩略图" />
+                        <span>智慧客服</span>
+                    </div>
+                    <div class="portfolio-item" data-title="沉浸式金融看板">
+                        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=801&q=80" alt="作品缩略图" />
+                        <span>金融看板</span>
+                    </div>
+                    <div class="portfolio-item" data-title="健康管理 App">
+                        <img src="https://images.unsplash.com/photo-1487611459768-bd414656ea10?auto=format&fit=crop&w=801&q=80" alt="作品缩略图" />
+                        <span>健康管理</span>
+                    </div>
+                    <div class="portfolio-item" data-title="品牌视觉升级">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=801&q=80" alt="作品缩略图" />
+                        <span>品牌升级</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-inner reveal">
+            <div class="card">
+                <h2>博客速记</h2>
+                <p>记录灵感、方法论与日常观察。</p>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <h3>AI 辅助设计的 3 个抓手</h3>
+                        <p>讨论如何在设计流程中引入智能助手，提升效率与质量。</p>
+                        <a href="#">继续阅读 →</a>
+                    </article>
+                    <article class="blog-card">
+                        <h3>交互原型的留白思维</h3>
+                        <p>通过留白与动效，创造更具节奏感的体验。</p>
+                        <a href="#">继续阅读 →</a>
+                    </article>
+                    <article class="blog-card">
+                        <h3>多设备响应式的细节</h3>
+                        <p>总结在多终端适配中常见的坑与实践技巧。</p>
+                        <a href="#">继续阅读 →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-inner reveal">
+            <div class="card">
+                <h2>联系我</h2>
+                <p>欢迎交流合作想法或新奇点子。</p>
+                <form class="contact-form">
+                    <input type="text" placeholder="姓名" required />
+                    <input type="email" placeholder="邮箱" required />
+                    <textarea placeholder="留言内容"></textarea>
+                    <button type="submit" class="btn btn-primary">发送消息</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 阿良. 保留所有权利。</p>
+        <div class="socials">
+            <a href="#"><i class="fa-brands fa-weibo"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+    </footer>
+
+    <button class="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <div class="assistant-modal" id="assistantModal">
+        <div class="assistant-panel">
+            <div class="assistant-header">
+                <div>
+                    <h3>AI 会话助手</h3>
+                    <small>随时提问，实时获取灵感点子</small>
+                </div>
+                <button id="closeAssistant">&times;</button>
+            </div>
+            <div class="assistant-body">
+                <aside class="assistant-sidebar">
+                    <button id="configKey"><i class="fa-solid fa-key"></i>配置 API Key</button>
+                    <button id="themeToggle"><i class="fa-solid fa-circle-half-stroke"></i>切换主题</button>
+                    <button id="clearChat"><i class="fa-solid fa-trash"></i>清空对话</button>
+                    <button id="exportChat"><i class="fa-solid fa-file-export"></i>导出记录</button>
+                </aside>
+                <div class="chat-area">
+                    <div class="chat-history" id="chatHistory"></div>
+                    <div class="input-row">
+                        <input type="text" id="chatInput" placeholder="请输入问题..." />
+                        <button class="mic" title="语音输入（占位）"><i class="fa-solid fa-microphone"></i></button>
+                        <button id="sendMessage" class="send">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>发送</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    <script>
+        const API_BASE_URL = "https://api.deepseek.com/v1/chat/completions";
+        const MODEL_ID = "deepseek-chat";
+        const SYSTEM_PROMPT = "你是一个乐于助人的创意助手，善于提出灵感和设计建议。";
+        let conversation = [];
+        let deepseekKey = localStorage.getItem("deepseekKey") || "";
+
+        function resetConversation() {
+            conversation = [{ role: "system", content: SYSTEM_PROMPT }];
+        }
+
+        function promptForApiKey() {
+            const input = prompt("请输入 DeepSeek API Key（本地存储，可随时重置）", deepseekKey || "sk-...");
+            if (input) {
+                deepseekKey = input.trim();
+                localStorage.setItem("deepseekKey", deepseekKey);
+            }
+            return deepseekKey;
+        }
+
+        if (window.marked) {
+            window.marked.setOptions({ breaks: true, gfm: true });
+        }
+
+        async function ensureApiKey() {
+            if (!deepseekKey) {
+                promptForApiKey();
+            }
+            return deepseekKey;
+        }
+
+        function renderMarkdown(text) {
+            const content = text ?? "";
+            if (window.marked) {
+                const rawHtml = window.marked.parse(content);
+                if (window.DOMPurify) {
+                    return window.DOMPurify.sanitize(rawHtml);
+                }
+                return rawHtml;
+            }
+            return content.replace(/\n/g, "<br>");
+        }
+
+        // Smooth scroll and active nav link
+        const navLinks = document.querySelectorAll("nav a[href^='#']");
+        navLinks.forEach(link => {
+            link.addEventListener("click", e => {
+                if (link.getAttribute("href") === "#") return;
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute("href"));
+                target?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        });
+
+        // Carousel logic
+        const track = document.querySelector(".carousel-track");
+        const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+        const dotsContainer = document.querySelector(".carousel-dots");
+        const prevBtn = document.querySelector(".carousel .prev");
+        const nextBtn = document.querySelector(".carousel .next");
+        let currentIndex = 0;
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement("span");
+            if (idx === 0) dot.classList.add("active");
+            dotsContainer.appendChild(dot);
+            dot.addEventListener("click", () => goToSlide(idx));
+        });
+
+        const dots = dotsContainer.querySelectorAll("span");
+
+        function goToSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach(dot => dot.classList.remove("active"));
+            dots[currentIndex].classList.add("active");
+        }
+
+        nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+        prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+
+        setInterval(() => goToSlide(currentIndex + 1), 5000);
+
+        // Portfolio modal
+        document.querySelectorAll(".portfolio-item").forEach(item => {
+            item.addEventListener("click", () => {
+                alert(`打开「${item.dataset.title}」的详细信息。可替换为自定义模态框。`);
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.querySelector(".back-to-top");
+        window.addEventListener("scroll", () => {
+            backToTop.style.display = window.scrollY > 400 ? "flex" : "none";
+        });
+        backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+        // Reveal on scroll
+        const revealItems = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealItems.forEach(item => observer.observe(item));
+
+        // Assistant modal controls
+        const assistantModal = document.getElementById("assistantModal");
+        const openAssistantButtons = [document.getElementById("openAssistant"), document.getElementById("heroAssistantBtn"), document.getElementById("ctaAssistantBtn")];
+        const closeAssistant = document.getElementById("closeAssistant");
+
+        openAssistantButtons.forEach(btn => btn?.addEventListener("click", e => {
+            e.preventDefault();
+            assistantModal.classList.add("open");
+        }));
+
+        closeAssistant.addEventListener("click", () => assistantModal.classList.remove("open"));
+        assistantModal.addEventListener("click", e => {
+            if (e.target === assistantModal) assistantModal.classList.remove("open");
+        });
+
+        // Chat interactions
+        const chatHistory = document.getElementById("chatHistory");
+        const chatInput = document.getElementById("chatInput");
+        const sendMessageBtn = document.getElementById("sendMessage");
+        const clearChatBtn = document.getElementById("clearChat");
+        const exportChatBtn = document.getElementById("exportChat");
+        const themeToggle = document.getElementById("themeToggle");
+        const configKeyBtn = document.getElementById("configKey");
+
+        function addMessage(text, sender = "ai") {
+            const bubble = document.createElement("div");
+            bubble.className = `message ${sender}`;
+            bubble.innerHTML = renderMarkdown(text);
+            chatHistory.appendChild(bubble);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        function addLoading() {
+            const bubble = document.createElement("div");
+            bubble.className = "message ai";
+            bubble.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+            chatHistory.appendChild(bubble);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+            return bubble;
+        }
+
+        function mockReply(userText) {
+            const tips = [
+                "我可以根据关键词为你提供创意方向或参考资源。",
+                "如果需要故事版或低保真原型方案，也可以告诉我具体场景。",
+                "想了解我的设计流程？试着问我关于调研或验证的方法。"
+            ];
+            return tips[Math.floor(Math.random() * tips.length)] + `（针对「${userText.slice(0, 20)}」的建议）`;
+        }
+
+        /**
+         * DeepSeek API 直连：携带上下文 messages 并返回模型回复。
+         * 若想完全隐藏 API Key，可将此逻辑迁移到后端代理。
+         */
+        async function sendToAssistant(userText) {
+            const key = await ensureApiKey();
+            if (!key) {
+                throw new Error("尚未配置 API Key");
+            }
+            try {
+                const response = await fetch(API_BASE_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${key}`
+                    },
+                    body: JSON.stringify({
+                        model: MODEL_ID,
+                        messages: conversation,
+                        stream: false,
+                        temperature: 0.7
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error?.message || "DeepSeek 接口调用失败");
+                }
+
+                const reply = data.choices?.[0]?.message?.content?.trim() || "暂时没有更多内容。";
+                conversation.push({ role: "assistant", content: reply });
+                return reply;
+            } catch (error) {
+                console.warn("DeepSeek API 调用失败", error);
+                throw error;
+            }
+        }
+
+        function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage(text, "user");
+            chatInput.value = "";
+            conversation.push({ role: "user", content: text });
+            const loader = addLoading();
+            sendToAssistant(text).then(reply => {
+                loader.remove();
+                addMessage(reply, "ai");
+            }).catch(error => {
+                loader.remove();
+                conversation.pop();
+                addMessage(`调用失败：${error.message || "未知错误"}`, "ai");
+            });
+        }
+
+        sendMessageBtn.addEventListener("click", handleSend);
+        chatInput.addEventListener("keydown", e => {
+            if (e.key === "Enter") handleSend();
+        });
+
+        clearChatBtn.addEventListener("click", () => {
+            chatHistory.innerHTML = "";
+            resetConversation();
+            addMessage("你好，我是你的 AI 助手，随时待命。", "ai");
+        });
+
+        configKeyBtn.addEventListener("click", () => {
+            const updatedKey = promptForApiKey();
+            if (updatedKey) {
+                addMessage("API Key 已更新，可继续对话。", "ai");
+            }
+        });
+
+        exportChatBtn.addEventListener("click", () => {
+            const messages = Array.from(chatHistory.querySelectorAll(".message")).map(msg => {
+                const role = msg.classList.contains("user") ? "用户" : "AI";
+                return `${role}: ${msg.textContent}`;
+            }).join("\n");
+            const blob = new Blob([messages], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `chat-log-${Date.now()}.txt`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        });
+
+        themeToggle.addEventListener("click", () => {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            if (currentTheme === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        });
+
+        // Initialize chat with greeting
+        resetConversation();
+        addMessage("你好，我是你的 AI 助手，随时待命。", "ai");
+    </script>
+</body>
+</html>
+
